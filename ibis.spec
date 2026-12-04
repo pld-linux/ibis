@@ -6,19 +6,19 @@
 Summary:	Ibis IRCv3 parsing library
 Summary(pl.UTF-8):	Biblioteka Ibis do analizy protokołu IRCv3
 Name:		ibis
-Version:	0.16.0
+Version:	0.20.0
 Release:	1
 License:	GPL v2+
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/pidgin/%{name}-%{version}.tar.xz
-# Source0-md5:	fd5b668355c09b63e783e994512085b6
+# Source0-md5:	c9f0072d19f6790beaf46b02f459cb05
 URL:		https://keep.imfreedom.org/ibis/ibis/
-BuildRequires:	birb-devel >= 0.6.1
+BuildRequires:	birb-devel >= 0.11.0
 # C17
 BuildRequires:	gcc >= 6:7
 %{?with_apidocs:BuildRequires:	gi-docgen >= 2025.3}
 BuildRequires:	glib2-devel >= 1:2.80.0
-BuildRequires:	hasl-devel >= 0.4.0
+BuildRequires:	hasl-devel >= 0.6.0
 BuildRequires:	meson >= 1.1.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pango-devel >= 1:1.54.0
@@ -27,10 +27,10 @@ BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 2.042
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
-Requires:	birb >= 0.6.1
-Requires:	glib2 >= 1:2.80.0
-Requires:	hasl >= 0.4.0
-Requires:	pango >= 1:1.54.0
+Requires:	birb%{?_isa} >= 0.11.0
+Requires:	glib2%{?_isa} >= 1:2.80.0
+Requires:	hasl%{?_isa} >= 0.6.0
+Requires:	pango%{?_isa} >= 1:1.54.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -43,11 +43,11 @@ Oparta na bibliotece GObject biblioteka do protokołu IRCv3.
 Summary:	Header files for ibis library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki ibis
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	birb-devel >= 0.6.1
-Requires:	glib2-devel >= 1:2.80.0
-Requires:	hasl-devel >= 0.4.0
-Requires:	pango-devel >= 1:1.54.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	birb-devel%{?_isa} >= 0.11.0
+Requires:	glib2-devel%{?_isa} >= 1:2.80.0
+Requires:	hasl-devel%{?_isa} >= 0.6.0
+Requires:	pango-devel%{?_isa} >= 1:1.54.0
 
 %description devel
 Header files for ibis library.
@@ -59,7 +59,7 @@ Pliki nagłówkowe biblioteki ibis.
 Summary:	Static ibis library
 Summary(pl.UTF-8):	Statyczna biblioteka ibis
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static ibis library.
